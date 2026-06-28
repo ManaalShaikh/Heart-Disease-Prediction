@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Heart Disease Prediction System</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="/">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+                Heart Disease Prediction
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+
+                    <h1 class="display-4 fw-bold text-danger">
+
+                        AI Powered Heart Disease Prediction
+
+                    </h1>
+
+                    <p class="lead mt-3">
+
+                        Predict the possibility of heart disease using
+                        Machine Learning. Enter the patient's medical
+                        information below and receive an instant prediction.
+
+                    </p>
+
+                    <div class="mt-4">
+
+                        <span class="badge bg-danger p-2">
+                            Logistic Regression
+                        </span>
+
+                        <span class="badge bg-primary p-2">
+                            Machine Learning
+                        </span>
+
+                        <span class="badge bg-success p-2">
+                            Healthcare AI
+                        </span>
+
+                    </div>
+
+                </div>
+<div class="col-lg-6 text-center">
+
+    <img src="{{ url_for('static', filename='images/heart.png') }}"
+         alt="Heart"
+         class="img-fluid heart-img">
+
+</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= STATISTICS ================= -->
+
+    <div class="container mb-5">
+
+        <div class="row text-center">
+
+            <div class="col-md-4">
+
+                <div class="card stat-card shadow">
+
+                    <div class="card-body">
+
+                        <i class="fa-solid fa-chart-line fa-2x text-danger"></i>
+
+                        <h3 class="mt-3">
+
+                            87%
+
+                        </h3>
+
+                        <p>
+
+                            Model Accuracy
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card stat-card shadow">
+
+                    <div class="card-body">
+
+                        <i class="fa-solid fa-brain fa-2x text-primary"></i>
+
+                        <h3 class="mt-3">
+
+                            Logistic Regression
+
+                        </h3>
+
+                        <p>
+
+                            Machine Learning Model
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card stat-card shadow">
+
+                    <div class="card-body">
+
+                        <i class="fa-solid fa-heart-circle-check fa-2x text-success"></i>
+
+                        <h3 class="mt-3">
+
+                            Instant Result
+
+                        </h3>
+
+                        <p>
+
+                            Fast & Accurate Prediction
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FORM STARTS ================= -->
+
+    <div class="container mb-5">
+
+        <div class="card prediction-card shadow-lg">
+
+            <div class="card-body">
+
+                <h2 class="text-center mb-4">
+
+                    <i class="fa-solid fa-user-doctor"></i>
+
+                    Patient Medical Information
+
+                </h2>
+
+                <form action="/predict" method="POST">
+
+                    <div class="row">
+                        <!-- Age -->
+<div class="col-md-4 mb-3">
+    <label class="form-label">
+        <i class="fa-solid fa-user"></i> Age
+    </label>
+    <input type="number" class="form-control" name="age"
+        placeholder="Enter Age" required>
+</div>
+
+<!-- Gender -->
+<div class="col-md-4 mb-3">
+    <label class="form-label">
+        <i class="fa-solid fa-venus-mars"></i> Gender
+    </label>
+    <select class="form-select" name="sex">
+        <option value="1">Male</option>
+        <option value="0">Female</option>
+    </select>
+</div>
+
+<!-- Chest Pain -->
+<div class="col-md-4 mb-3">
+    <label class="form-label">
+        <i class="fa-solid fa-heart-circle-exclamation"></i>
+        Chest Pain Type
+    </label>
+
+    <select class="form-select" name="cp">
+        <option value="0">Typical Angina</option>
+        <option value="1">Atypical Angina</option>
+        <option value="2">Non-anginal Pain</option>
+        <option value="3">Asymptomatic</option>
+    </select>
+</div>
+
+<!-- Blood Pressure -->
+<div class="col-md-4 mb-3">
+    <label class="form-label">
+        <i class="fa-solid fa-gauge-high"></i>
+        Resting Blood Pressure
+    </label>
+
+    <input type="number"
+        class="form-control"
+        name="trestbps"
+        placeholder="mm Hg"
+        required>
+</div>
+
+<!-- Cholesterol -->
+<div class="col-md-4 mb-3">
+    <label class="form-label">
+        <i class="fa-solid fa-droplet"></i>
+        Cholesterol
+    </label>
+
+    <input type="number"
+        class="form-control"
+        name="chol"
+        placeholder="mg/dl"
+        required>
+</div>
+
+<!-- FBS -->
+<div class="col-md-4 mb-3">
+
+    <label class="form-label">
+        <i class="fa-solid fa-vial"></i>
+        Fasting Blood Sugar
+    </label>
+
+    <select class="form-select" name="fbs">
+
+        <option value="1">
+            Greater than 120 mg/dl
+        </option>
+
+        <option value="0">
+            Less than or Equal to 120 mg/dl
+        </option>
+
+    </select>
+
+</div>
+
+<!-- Rest ECG -->
+
+<div class="col-md-4 mb-3">
+
+    <label class="form-label">
+        <i class="fa-solid fa-wave-square"></i>
+        Rest ECG
+    </label>
+
+    <select class="form-select"
+        name="restecg">
+
+        <option value="0">Normal</option>
+
+        <option value="1">
+            ST-T Wave Abnormality
+        </option>
+
+        <option value="2">
+            Left Ventricular Hypertrophy
+        </option>
+
+    </select>
+
+</div>
+
+<!-- Heart Rate -->
+
+<div class="col-md-4 mb-3">
+
+    <label class="form-label">
+
+        <i class="fa-solid fa-heart-pulse"></i>
+
+        Maximum Heart Rate
+
+    </label>
+
+    <input type="number"
+        class="form-control"
+        name="thalach"
+        placeholder="Heart Rate"
+        required>
+
+</div>
+
+<!-- Exercise Angina -->
+
+<div class="col-md-4 mb-3">
+
+    <label class="form-label">
+
+        <i class="fa-solid fa-person-running"></i>
+
+        Exercise Induced Angina
+
+    </label>
+
+    <select class="form-select"
+        name="exang">
+
+        <option value="1">Yes</option>
+
+        <option value="0">No</option>
+
+    </select>
+
+</div>
+
+<!-- Old Peak -->
+
+<div class="col-md-4 mb-3">
+
+    <label class="form-label">
+
+        <i class="fa-solid fa-chart-line"></i>
+
+        Old Peak
+
+    </label>
+
+    <input type="number"
+        step="0.1"
+        class="form-control"
+        name="oldpeak"
+        placeholder="Old Peak"
+        required>
+
+</div>
+
+<!-- Slope -->
+
+<div class="col-md-4 mb-3">
+
+    <label class="form-label">
+
+        <i class="fa-solid fa-mountain"></i>
+
+        Slope
+
+    </label>
+
+    <select class="form-select"
+        name="slope">
+
+        <option value="0">
+            Upsloping
+        </option>
+
+        <option value="1">
+            Flat
+        </option>
+
+        <option value="2">
+            Downsloping
+        </option>
+
+    </select>
+
+</div>
+
+<!-- Major Vessels -->
+
+<div class="col-md-4 mb-3">
+
+    <label class="form-label">
+
+        <i class="fa-solid fa-circle-nodes"></i>
+
+        Major Vessels (CA)
+
+    </label>
+
+    <input type="number"
+        class="form-control"
+        name="ca"
+        min="0"
+        max="4"
+        placeholder="0-4"
+        required>
+
+</div>
+
+<!-- Thal -->
+
+<div class="col-md-4 mb-3">
+
+    <label class="form-label">
+
+        <i class="fa-solid fa-notes-medical"></i>
+
+        Thalassemia
+
+    </label>
+
+    <select class="form-select"
+        name="thal">
+
+        <option value="1">
+            Normal
+        </option>
+
+        <option value="2">
+            Fixed Defect
+        </option>
+
+        <option value="3">
+            Reversible Defect
+        </option>
+
+    </select>
+
+</div>
+                    </div>
+
+                    <div class="text-center mt-4">
+
+                        <button type="submit" class="btn btn-danger btn-lg px-5">
+
+                            <i class="fa-solid fa-heart-circle-check"></i>
+
+                            Analyze Heart Health
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= ABOUT SECTION ================= -->
+
+    <section class="container mb-5">
+
+        <div class="card shadow-lg border-0">
+
+            <div class="card-body p-5">
+
+                <h2 class="text-center text-danger mb-4">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    About This Project
+
+                </h2>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <h5>
+
+                            <i class="fa-solid fa-check-circle text-success"></i>
+
+                            Machine Learning Based
+
+                        </h5>
+
+                        <p>
+
+                            This application predicts heart disease using a
+                            Logistic Regression Machine Learning model trained
+                            on real clinical data.
+
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <h5>
+
+                            <i class="fa-solid fa-user-doctor text-primary"></i>
+
+                            Healthcare Support
+
+                        </h5>
+
+                        <p>
+
+                            The prediction can assist in identifying possible
+                            heart disease risk and encourage timely medical
+                            consultation.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="row mt-3">
+
+                    <div class="col-md-4 text-center">
+
+                        <i class="fa-solid fa-bolt fa-3x text-warning mb-3"></i>
+
+                        <h5>Fast Prediction</h5>
+
+                    </div>
+
+                    <div class="col-md-4 text-center">
+
+                        <i class="fa-solid fa-brain fa-3x text-primary mb-3"></i>
+
+                        <h5>AI Powered</h5>
+
+                    </div>
+
+                    <div class="col-md-4 text-center">
+
+                        <i class="fa-solid fa-heart-pulse fa-3x text-danger mb-3"></i>
+
+                        <h5>Reliable Results</h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="text-center">
+
+        <div class="container">
+
+            <h4 class="mb-3">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+                Heart Disease Prediction System
+
+            </h4>
+
+            <p>
+
+                Developed by <strong>Manaal Ayyub Shaikh</strong>
+
+            </p>
+
+            <p>
+
+                Bachelor of Computer Science
+
+            </p>
+
+            <p>
+
+                Powered by Flask | Scikit-Learn | Bootstrap | Machine Learning
+
+            </p>
+
+            <hr>
+
+            <p>
+
+                © 2026 All Rights Reserved
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,365 @@
+/* ===========================
+   Google Font
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ===========================
+   Global
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f9ff;
+}
+
+/* ===========================
+   Navbar
+=========================== */
+
+.navbar{
+    background:linear-gradient(90deg,#dc3545,#ff4d4d);
+    padding:15px;
+}
+
+.navbar-brand{
+    font-size:28px;
+}
+
+/* ===========================
+   Hero Section
+=========================== */
+
+.hero{
+    padding:70px 0;
+}
+
+.hero h1{
+    font-weight:700;
+}
+
+.hero p{
+    color:#555;
+    line-height:30px;
+}
+
+.heart-img{
+    width:320px;
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-18px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+/* ===========================
+   Statistics Cards
+=========================== */
+
+.stat-card{
+
+border:none;
+
+border-radius:20px;
+
+padding:20px;
+
+transition:.4s;
+
+background:white;
+
+margin-bottom:20px;
+
+}
+
+.stat-card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+}
+
+.stat-card h3{
+
+font-weight:bold;
+
+color:#dc3545;
+
+margin-top:10px;
+
+}
+
+.stat-card p{
+
+color:#666;
+
+}
+
+/* ===========================
+   Prediction Card
+=========================== */
+
+.prediction-card{
+
+border:none;
+
+border-radius:20px;
+
+background:white;
+
+padding:25px;
+
+}
+
+/* ===========================
+   Form
+=========================== */
+
+.form-label{
+
+font-weight:600;
+
+margin-bottom:8px;
+
+color:#444;
+
+}
+
+.form-control{
+
+height:50px;
+
+border-radius:12px;
+
+}
+
+.form-select{
+
+height:50px;
+
+border-radius:12px;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+border-color:#dc3545;
+
+box-shadow:0 0 8px rgba(220,53,69,.3);
+
+}
+
+/* ===========================
+   Button
+=========================== */
+
+.btn-danger{
+
+border-radius:50px;
+
+padding:14px 35px;
+
+font-size:18px;
+
+font-weight:600;
+
+transition:.4s;
+
+}
+
+.btn-danger:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 12px 25px rgba(220,53,69,.4);
+
+}
+
+/* ===========================
+   About Section
+=========================== */
+
+.card{
+
+border-radius:20px;
+
+}
+
+.card h2{
+
+font-weight:bold;
+
+}
+
+.card p{
+
+color:#555;
+
+line-height:28px;
+
+}
+
+/* ===========================
+   Icons
+=========================== */
+
+.fa-heart-pulse{
+
+color:#fff;
+
+}
+
+.fa-heart-circle-check{
+
+color:#dc3545;
+
+}
+
+/* ===========================
+   Footer
+=========================== */
+
+footer{
+
+background:#111827;
+
+color:white;
+
+padding:40px 20px;
+
+}
+
+footer p{
+
+margin-bottom:10px;
+
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:992px){
+
+.hero{
+
+text-align:center;
+
+}
+
+.heart-img{
+
+width:220px;
+
+margin-top:30px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.hero h1{
+
+font-size:34px;
+
+}
+
+.prediction-card{
+
+padding:20px;
+
+}
+
+.btn{
+
+width:100%;
+
+}
+
+}
+
+/* ===========================
+   Smooth Animation
+=========================== */
+
+.prediction-card{
+
+animation:fadeIn 1s;
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ===========================
+   Input Hover
+=========================== */
+
+.form-control:hover,
+.form-select:hover{
+
+border-color:#dc3545;
+
+}
+
+/* ===========================
+   Scrollbar
+=========================== */
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#dc3545;
+
+border-radius:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#f1f1f1;
+
+}
